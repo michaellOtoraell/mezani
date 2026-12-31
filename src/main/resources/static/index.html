@@ -1,0 +1,1500 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Mezani helps hotels, cafés and restaurants modernize dining through QR menus, digital ordering and customer feedback."
+    />
+    <title>Mezani | Dining, Made Smarter</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --gold: #c6a15b;
+        --gold-dark: #a98442;
+        --dark: #171717;
+        --muted: #777;
+        --cream: #f8f7f4;
+        --white: #fff;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "DM Sans", sans-serif;
+        color: var(--dark);
+        overflow-x: hidden;
+        background: var(--white);
+      }
+
+      a {
+        text-decoration: none;
+      }
+      .serif {
+        font-family: "Playfair Display", serif;
+      }
+      .text-gold {
+        color: var(--gold);
+      }
+
+      .section-padding {
+        padding: 100px 0;
+      }
+
+      .section-label {
+        color: var(--gold-dark);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        margin-bottom: 18px;
+      }
+
+      .section-heading {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(34px, 5vw, 52px);
+        line-height: 1.2;
+        font-weight: 500;
+      }
+
+      .section-description {
+        color: var(--muted);
+        line-height: 1.9;
+        max-width: 620px;
+      }
+
+      .btn-gold {
+        background: var(--gold);
+        color: #fff;
+        border: 1px solid var(--gold);
+        padding: 14px 27px;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        border-radius: 2px;
+        transition: 0.3s ease;
+      }
+
+      .btn-gold:hover {
+        background: var(--gold-dark);
+        border-color: var(--gold-dark);
+        color: #fff;
+        transform: translateY(-2px);
+      }
+
+      .btn-outline-gold {
+        border: 1px solid var(--gold);
+        color: var(--gold-dark);
+        padding: 13px 26px;
+        font-size: 13px;
+        font-weight: 700;
+        border-radius: 2px;
+        transition: 0.3s ease;
+      }
+
+      .btn-outline-gold:hover {
+        background: var(--gold);
+        color: #fff;
+      }
+
+      /* BRAND IDENTITY */
+
+      .brand-lockup {
+        display: inline-flex;
+        align-items: center;
+        flex-direction: row;
+        gap: 10px;
+      }
+
+      .brand-wordmark {
+        font-family: "Lucida Calligraphy", cursive;
+        font-size: 18px;
+        font-weight: 400;
+        white-space: nowrap;
+      }
+
+      .brand-wordmark .brand-dot {
+        color: var(--gold);
+      }
+
+      .brand-symbol {
+        width: 43px;
+        height: 43px;
+        display: block;
+        flex-shrink: 0;
+      }
+
+      .brand-symbol .gold-stroke {
+        stroke: var(--gold);
+      }
+
+      .brand-symbol .brand-fill {
+        fill: var(--gold);
+      }
+
+      .main-navbar .brand-wordmark,
+      .mobile-brand .brand-wordmark {
+        color: #fff;
+      }
+
+      .footer-brand-lockup .brand-wordmark {
+        color: #fff;
+        font-size: 19px;
+      }
+
+      .footer-brand-lockup .brand-symbol {
+        width: 48px;
+        height: 48px;
+      }
+
+      /* NAVIGATION */
+
+      .main-navbar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 1000;
+        padding: 24px 0;
+        background: transparent;
+      }
+
+      .nav-link {
+        color: rgba(255, 255, 255, 0.85) !important;
+        font-size: 12px;
+        font-weight: 600;
+        margin: 0 12px;
+        transition: 0.3s;
+      }
+
+      .nav-link:hover {
+        color: var(--gold) !important;
+      }
+
+      .navbar-toggler {
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        color: white;
+        padding: 7px 10px;
+        border-radius: 2px;
+      }
+
+      .navbar-toggler:focus {
+        box-shadow: none;
+      }
+      .navbar-toggler i {
+        font-size: 23px;
+      }
+
+      /* HERO */
+
+      .hero {
+        min-height: 760px;
+        height: 100vh;
+        max-height: 950px;
+        position: relative;
+        display: flex;
+        align-items: center;
+        color: #fff;
+        background:
+          linear-gradient(90deg, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.35)),
+          url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=2000&q=90")
+            center / cover no-repeat;
+      }
+
+      .hero-content {
+        max-width: 700px;
+        padding-top: 65px;
+      }
+
+      .hero-tag {
+        color: var(--gold);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        margin-bottom: 25px;
+      }
+
+      .hero h1 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(48px, 7vw, 82px);
+        line-height: 1.08;
+        font-weight: 500;
+        margin-bottom: 25px;
+      }
+
+      .hero p {
+        color: rgba(255, 255, 255, 0.78);
+        font-size: 16px;
+        line-height: 1.9;
+        max-width: 530px;
+        margin-bottom: 35px;
+      }
+
+      .hero-bottom {
+        position: absolute;
+        bottom: 35px;
+        left: 0;
+        width: 100%;
+      }
+
+      .hero-bottom span {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 11px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+
+      /* INTRODUCTION */
+
+      .intro-section {
+        background: var(--white);
+      }
+
+      .intro-image {
+        width: 100%;
+        height: 480px;
+        object-fit: cover;
+      }
+
+      .intro-content {
+        padding: 35px 0 35px 45px;
+      }
+
+      .intro-content p {
+        color: var(--muted);
+        line-height: 1.9;
+        margin-top: 22px;
+        margin-bottom: 28px;
+      }
+
+      .feature-mini {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        margin-bottom: 17px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .feature-mini i {
+        color: var(--gold);
+        font-size: 19px;
+      }
+
+      /* SOLUTIONS */
+
+      .solutions-section {
+        background: var(--cream);
+      }
+
+      .solutions-grid {
+        position: relative;
+        row-gap: 28px;
+      }
+
+      .solution-card {
+        background: #fff;
+        padding: 38px 30px;
+        height: 100%;
+        min-height: 290px;
+        border: 1px solid #eeeae2;
+        position: relative;
+        z-index: 1;
+        transition:
+          transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+          box-shadow 0.45s ease,
+          border-color 0.3s ease;
+      }
+
+      .solution-card:hover {
+        transform: scale(1.045);
+        box-shadow: 0 25px 55px rgba(0, 0, 0, 0.13);
+        border-color: var(--gold);
+        z-index: 5;
+      }
+
+      .solution-icon {
+        width: 58px;
+        height: 58px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f8f4eb;
+        color: var(--gold-dark);
+        font-size: 25px;
+        margin-bottom: 27px;
+        transition: 0.35s ease;
+      }
+
+      .solution-card:hover .solution-icon {
+        background: var(--gold);
+        color: #fff;
+        transform: scale(0.92);
+      }
+
+      .solution-card h4 {
+        font-family: "Playfair Display", serif;
+        font-size: 23px;
+        margin-bottom: 15px;
+      }
+
+      .solution-card p {
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.9;
+        margin: 0;
+      }
+
+      .solution-more {
+        max-height: 0;
+        opacity: 0;
+        overflow: hidden;
+        transform: translateY(10px);
+        transition:
+          max-height 0.45s ease,
+          opacity 0.35s ease,
+          transform 0.35s ease,
+          margin 0.35s ease;
+      }
+
+      .solution-card:hover .solution-more {
+        max-height: 180px;
+        opacity: 1;
+        transform: translateY(0);
+        margin-top: 17px;
+      }
+
+      .solution-more p {
+        border-top: 1px solid #eeeae2;
+        padding-top: 15px;
+        font-size: 13px;
+      }
+
+      .solution-more span {
+        display: block;
+        color: var(--gold-dark);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        margin-top: 12px;
+      }
+
+      /* HOW IT WORKS */
+
+      .process-section {
+        background: #fff;
+      }
+      .process-step {
+        padding: 20px 25px;
+      }
+
+      .step-number {
+        font-family: "Playfair Display", serif;
+        color: var(--gold);
+        font-size: 48px;
+        margin-bottom: 20px;
+        line-height: 1;
+      }
+
+      .process-step h4 {
+        font-family: "Playfair Display", serif;
+        font-size: 22px;
+        margin-bottom: 13px;
+      }
+
+      .process-step p {
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.9;
+      }
+
+      /* EXPERIENCE BANNER */
+
+      .experience {
+        padding: 0;
+        min-height: 500px;
+        display: flex;
+        align-items: center;
+        color: white;
+        background:
+          linear-gradient(rgba(0, 0, 0, 0.68), rgba(0, 0, 0, 0.72)),
+          url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1800&q=85")
+            center center / cover no-repeat fixed;
+        position: relative;
+        z-index: 1;
+      }
+
+      .experience-content {
+        padding: 100px 0;
+        max-width: 750px;
+      }
+
+      .experience h2 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(38px, 5vw, 58px);
+        line-height: 1.2;
+        margin-bottom: 25px;
+      }
+
+      .experience p {
+        color: rgba(255, 255, 255, 0.78);
+        line-height: 1.9;
+        max-width: 600px;
+        margin-bottom: 30px;
+      }
+
+      /* CONTACT */
+
+      .contact-section {
+        background: var(--cream);
+      }
+      .contact-info {
+        padding-right: 35px;
+      }
+
+      .contact-item {
+        display: flex;
+        gap: 17px;
+        margin-top: 30px;
+      }
+
+      .contact-item i {
+        color: var(--gold-dark);
+        font-size: 21px;
+      }
+
+      .contact-item h6 {
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 6px;
+      }
+
+      .contact-item p,
+      .contact-item a {
+        color: var(--muted);
+        font-size: 14px;
+        margin: 0;
+      }
+
+      .contact-form {
+        background: white;
+        padding: 40px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.04);
+      }
+
+      .contact-form .form-control {
+        border: 1px solid #e9e6df;
+        border-radius: 2px;
+        padding: 14px;
+        font-size: 13px;
+        margin-bottom: 17px;
+      }
+
+      .contact-form .form-control:focus {
+        border-color: var(--gold);
+        box-shadow: none;
+      }
+
+      .contact-form textarea {
+        min-height: 120px;
+        resize: vertical;
+      }
+
+      /* FOOTER */
+
+      .main-footer {
+        background: #171717;
+        color: #fff;
+        padding: 80px 0 0;
+      }
+
+      .footer-description {
+        color: #aaa;
+        font-size: 13px;
+        line-height: 1.9;
+        max-width: 300px;
+        margin-top: 20px;
+      }
+
+      .footer-heading {
+        color: #fff;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 25px;
+      }
+
+      .footer-links {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .footer-links li {
+        margin-bottom: 15px;
+      }
+
+      .footer-links a {
+        color: #aaa;
+        font-size: 13px;
+        transition: 0.3s;
+      }
+
+      .footer-links a:hover {
+        color: var(--gold);
+        padding-left: 4px;
+      }
+
+      .footer-contact-item {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 18px;
+        color: #aaa;
+        font-size: 13px;
+        line-height: 1.7;
+      }
+
+      .footer-contact-item i {
+        color: var(--gold);
+        font-size: 16px;
+      }
+
+      .footer-socials {
+        display: flex;
+        gap: 10px;
+        margin-top: 25px;
+      }
+
+      .footer-socials a {
+        width: 36px;
+        height: 36px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border: 1px solid #414141;
+        color: #ccc;
+        transition: 0.3s;
+      }
+
+      .footer-socials a:hover {
+        background: var(--gold);
+        border-color: var(--gold);
+        color: white;
+      }
+
+      .footer-bottom {
+        border-top: 1px solid #333;
+        margin-top: 65px;
+        padding: 23px 0;
+      }
+
+      .footer-bottom p {
+        color: #888;
+        font-size: 12px;
+        margin: 0;
+      }
+
+      .footer-bottom-links {
+        display: flex;
+        justify-content: flex-end;
+        gap: 25px;
+      }
+
+      .footer-bottom-links a {
+        color: #888;
+        font-size: 12px;
+        transition: 0.3s;
+      }
+
+      .footer-bottom-links a:hover {
+        color: var(--gold);
+      }
+
+      /* RESPONSIVE */
+
+      @media (max-width: 991px) {
+        .intro-content {
+          padding: 35px 0 0;
+        }
+        .contact-info {
+          padding-right: 0;
+          margin-bottom: 45px;
+        }
+        .main-footer {
+          padding-top: 60px;
+        }
+      }
+
+      @media (max-width: 767px) {
+        .main-navbar {
+          padding: 18px 0;
+        }
+
+        .brand-wordmark {
+          font-size: 16px;
+        }
+        .brand-symbol {
+          width: 39px;
+          height: 39px;
+        }
+
+        .hero {
+          min-height: 700px;
+          height: 90vh;
+        }
+        .hero h1 {
+          font-size: 49px;
+        }
+        .hero p {
+          font-size: 14px;
+        }
+
+        .section-padding {
+          padding: 70px 0;
+        }
+        .intro-image {
+          height: 330px;
+        }
+        .solution-card {
+          padding: 30px 25px;
+          min-height: auto;
+          transform: none !important;
+        }
+
+        .solution-more {
+          max-height: 180px;
+          opacity: 1;
+          transform: none;
+          margin-top: 17px;
+        }
+
+        .process-step {
+          padding: 15px 5px;
+        }
+        .experience {
+          background-attachment: scroll;
+        }
+        .experience-content {
+          padding: 75px 15px;
+        }
+        .contact-form {
+          padding: 27px 20px;
+        }
+        .footer-bottom {
+          text-align: center;
+        }
+        .footer-bottom-links {
+          justify-content: center;
+          margin-top: 15px;
+        }
+        .footer-description {
+          max-width: 100%;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  <style>@media(min-width:992px){.main-footer{min-height:100vh;display:flex;flex-direction:column}.main-footer>.container:first-child{flex:1;display:flex;flex-direction:column;justify-content:center}}</style>
+</head>
+
+  <body>
+    <!-- REUSABLE BRAND LOGO: WORDMARK + CUSTOM DINING SYMBOL -->
+
+    <!-- NAVIGATION -->
+    <nav class="navbar navbar-expand-lg main-navbar">
+      <div class="container">
+        <a class="brand-lockup" href="#home" aria-label="Mezani home">
+          <span class="brand-wordmark"
+            >Mezani</span
+          >
+
+          <svg
+            class="brand-symbol"
+            viewBox="0 0 64 64"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <rect
+              x="5"
+              y="5"
+              width="54"
+              height="54"
+              rx="12"
+              stroke="#c6a15b"
+              stroke-width="2"
+            />
+            <path d="M15 15H26V26H15V15Z" stroke="#c6a15b" stroke-width="3" />
+            <path d="M19 19H22V22H19V19Z" fill="#c6a15b" />
+            <path d="M38 15H49V26H38V15Z" stroke="#c6a15b" stroke-width="3" />
+            <path d="M42 19H45V22H42V19Z" fill="#c6a15b" />
+            <path d="M15 38H26V49H15V38Z" stroke="#c6a15b" stroke-width="3" />
+            <path d="M19 42H22V45H19V42Z" fill="#c6a15b" />
+            <path
+              d="M38 39V49M43 39V49M48 39V49M43 49V54"
+              stroke="#c6a15b"
+              stroke-width="2.5"
+              stroke-linecap="round"
+            />
+            <path
+              d="M30 15V30C30 34 34 36 38 36"
+              stroke="#c6a15b"
+              stroke-width="2.5"
+              stroke-linecap="round"
+            />
+            <circle cx="32" cy="32" r="2" fill="#c6a15b" />
+          </svg>
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#mobileMenu"
+          aria-label="Open navigation"
+        >
+          <i class="bi bi-list"></i>
+        </button>
+
+        <div
+          class="collapse navbar-collapse justify-content-end d-none d-lg-flex"
+        >
+          <ul class="navbar-nav align-items-center">
+            <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+            <li class="nav-item">
+              <a class="nav-link" href="#about">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#solutions">Solutions</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#process">How It Works</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">Contact</a>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="#pricing">Pricing</a></li>
+            <li class="nav-item"><a class="nav-link" href="/login.html">Sign In</a></li>
+            <li class="nav-item ms-3">
+              <a href="#contact" class="btn btn-gold">Request a Demo</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- MOBILE SIDEBAR -->
+    <div
+      class="offcanvas offcanvas-end text-bg-dark"
+      tabindex="-1"
+      id="mobileMenu"
+    >
+      <div class="offcanvas-header border-bottom border-secondary">
+        <a class="brand-lockup mobile-brand" href="#home">
+          <span class="brand-wordmark"
+            >Mezani</span
+          >
+          <svg
+            class="brand-symbol"
+            viewBox="0 0 64 64"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <rect
+              x="5"
+              y="5"
+              width="54"
+              height="54"
+              rx="12"
+              stroke="#c6a15b"
+              stroke-width="2"
+            />
+            <path d="M15 15H26V26H15V15Z" stroke="#c6a15b" stroke-width="3" />
+            <path d="M19 19H22V22H19V19Z" fill="#c6a15b" />
+            <path d="M38 15H49V26H38V15Z" stroke="#c6a15b" stroke-width="3" />
+            <path d="M42 19H45V22H42V19Z" fill="#c6a15b" />
+            <path d="M15 38H26V49H15V38Z" stroke="#c6a15b" stroke-width="3" />
+            <path d="M19 42H22V45H19V42Z" fill="#c6a15b" />
+            <path
+              d="M38 39V49M43 39V49M48 39V49M43 49V54"
+              stroke="#c6a15b"
+              stroke-width="2.5"
+              stroke-linecap="round"
+            />
+            <path
+              d="M30 15V30C30 34 34 36 38 36"
+              stroke="#c6a15b"
+              stroke-width="2.5"
+              stroke-linecap="round"
+            />
+            <circle cx="32" cy="32" r="2" fill="#c6a15b" />
+          </svg>
+        </a>
+        <button
+          type="button"
+          class="btn-close btn-close-white"
+          data-bs-dismiss="offcanvas"
+          aria-label="Close"
+        ></button>
+      </div>
+
+      <div class="offcanvas-body pt-4">
+        <a class="btn btn-gold w-100 mb-3" href="/login.html">Sign In</a>
+        <ul class="navbar-nav gap-3">
+          <li>
+            <a class="nav-link" href="#home" data-bs-dismiss="offcanvas"
+              >Home</a
+            >
+          </li>
+          <li>
+            <a class="nav-link" href="#about" data-bs-dismiss="offcanvas"
+              >About</a
+            >
+          </li>
+          <li>
+            <a class="nav-link" href="#solutions" data-bs-dismiss="offcanvas"
+              >Solutions</a
+            >
+          </li>
+          <li>
+            <a class="nav-link" href="#process" data-bs-dismiss="offcanvas"
+              >How It Works</a
+            >
+          </li>
+          <li>
+            <a class="nav-link" href="#contact" data-bs-dismiss="offcanvas"
+              >Contact</a
+            >
+          </li>
+        </ul>
+        <a
+          href="#contact"
+          class="btn btn-gold w-100 mt-4"
+          data-bs-dismiss="offcanvas"
+          >Request a Demo</a
+        >
+      </div>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-tag">The Future of Dining</div>
+          <h1>Dining,<br />made <span class="text-gold">smarter.</span></h1>
+          <p>
+            A smarter way for hotels, cafés and restaurants to serve their
+            customers. Digitize your menu, simplify ordering and create better
+            dining experiences.
+          </p>
+          <a href="/login.html#register" class="btn btn-gold me-2">Get Started</a>
+          <a href="#solutions" class="btn btn-outline-gold"
+            >Explore Solutions</a
+          >
+        </div>
+      </div>
+      <div class="hero-bottom">
+        <div class="container">
+          <span>Smart hospitality. Seamless experiences.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTRODUCTION -->
+    <section class="section-padding intro-section" id="about">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <img
+              src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1200&q=85"
+              alt="Restaurant dining experience"
+              class="intro-image"
+            />
+          </div>
+
+          <div class="col-lg-6">
+            <div class="intro-content">
+              <div class="section-label">About Mezani</div>
+              <h2 class="section-heading">
+                Hospitality deserves a smarter approach.
+              </h2>
+              <p>
+                Mezani is a digital dining solution designed to help
+                hospitality businesses modernize the way they serve customers.
+                We bring menus, ordering and customer engagement into one simple
+                digital experience.
+              </p>
+              <div class="feature-mini">
+                <i class="bi bi-qr-code-scan"></i> QR-powered digital menus
+              </div>
+              <div class="feature-mini">
+                <i class="bi bi-cart-check"></i> Simplified digital ordering
+              </div>
+              <div class="feature-mini">
+                <i class="bi bi-chat-square-heart"></i> Customer feedback and
+                engagement
+              </div>
+              <a href="#solutions" class="btn btn-outline-gold mt-3"
+                >Discover More</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOLUTIONS -->
+    <section class="section-padding solutions-section" id="solutions">
+      <div class="container">
+        <div class="text-center mb-5">
+          <div class="section-label">Our Solutions</div>
+          <h2 class="section-heading">
+            Everything your dining business needs.
+          </h2>
+          <p class="section-description mx-auto mt-3">
+            Practical digital tools designed to make restaurant operations
+            smoother and customer experiences better.
+          </p>
+        </div>
+
+        <div class="row g-4 solutions-grid">
+          <div class="col-md-6 col-lg-4">
+            <div class="solution-card">
+              <div class="solution-icon"><i class="bi bi-qr-code"></i></div>
+              <h4>Digital QR Menus</h4>
+              <p>
+                Let customers browse your menu directly from their smartphones
+                without downloading an application.
+              </p>
+              <div class="solution-more">
+                <p>
+                  Display food images, descriptions, prices and menu categories.
+                  Update availability and prices digitally without reprinting
+                  physical menus.
+                </p>
+                <span
+                  >Explore menus digitally <i class="bi bi-arrow-right"></i
+                ></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="solution-card">
+              <div class="solution-icon"><i class="bi bi-bag-check"></i></div>
+              <h4>Digital Ordering</h4>
+              <p>
+                Allow customers to conveniently place orders through a simple
+                and intuitive digital interface.
+              </p>
+              <div class="solution-more">
+                <p>
+                  Customers can select items, customize their orders and submit
+                  requests directly from their phones, reducing unnecessary
+                  waiting.
+                </p>
+                <span
+                  >Make ordering easier <i class="bi bi-arrow-right"></i
+                ></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="solution-card">
+              <div class="solution-icon"><i class="bi bi-receipt"></i></div>
+              <h4>Order Management</h4>
+              <p>
+                Give your team a clearer way to receive, monitor and manage
+                incoming customer orders.
+              </p>
+              <div class="solution-more">
+                <p>
+                  Help staff track incoming orders, monitor preparation progress
+                  and manage order statuses through a centralized dashboard.
+                </p>
+                <span
+                  >Streamline operations <i class="bi bi-arrow-right"></i
+                ></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="solution-card">
+              <div class="solution-icon"><i class="bi bi-star"></i></div>
+              <h4>Customer Feedback</h4>
+              <p>
+                Collect customer feedback and gain useful insights into the
+                quality of your dining experience.
+              </p>
+              <div class="solution-more">
+                <p>
+                  Give customers an easy way to rate their experience and share
+                  comments, helping management identify areas for improvement.
+                </p>
+                <span
+                  >Understand your customers <i class="bi bi-arrow-right"></i
+                ></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="solution-card">
+              <div class="solution-icon">
+                <i class="bi bi-graph-up-arrow"></i>
+              </div>
+              <h4>Business Insights</h4>
+              <p>
+                Understand customer activity and ordering trends through useful
+                digital business insights.
+              </p>
+              <div class="solution-more">
+                <p>
+                  Review ordering activity, identify popular menu items and use
+                  operational data to make better-informed business decisions.
+                </p>
+                <span
+                  >Make informed decisions <i class="bi bi-arrow-right"></i
+                ></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="solution-card">
+              <div class="solution-icon"><i class="bi bi-phone"></i></div>
+              <h4>Mobile Experience</h4>
+              <p>
+                Provide customers with a convenient, responsive experience
+                across smartphones and other devices.
+              </p>
+              <div class="solution-more">
+                <p>
+                  Deliver a clean interface that works across modern mobile
+                  devices, allowing customers to interact with your business
+                  with ease.
+                </p>
+                <span
+                  >Designed for convenience <i class="bi bi-arrow-right"></i
+                ></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section-padding process-section" id="process">
+      <div class="container">
+        <div class="text-center mb-5">
+          <div class="section-label">Simple Process</div>
+          <h2 class="section-heading">A better experience in four steps.</h2>
+          <p class="section-description mx-auto mt-3">
+            Getting started with digital dining does not need to be complicated.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3">
+            <div class="process-step">
+              <div class="step-number">01</div>
+              <h4>Scan</h4>
+              <p>Customers scan the unique QR code available at their table.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="process-step">
+              <div class="step-number">02</div>
+              <h4>Browse</h4>
+              <p>They explore your digital menu, available items and prices.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="process-step">
+              <div class="step-number">03</div>
+              <h4>Order</h4>
+              <p>Customers place their orders through their mobile devices.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="process-step">
+              <div class="step-number">04</div>
+              <h4>Enjoy</h4>
+              <p>
+                Your team receives the order and takes care of the experience.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE BANNER -->
+    <section class="experience">
+      <div class="container">
+        <div class="experience-content">
+          <div class="section-label">A New Dining Experience</div>
+          <h2>Less friction.<br />Better dining experiences.</h2>
+          <p>
+            Give your customers a convenient way to explore, order and interact
+            with your business while giving your team better tools to serve
+            them.
+          </p>
+          <a href="#contact" class="btn btn-gold">Let's Talk Business</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="pricing" class="pl">
+<style>
+.pl{background:#fff;padding:5rem 0;color:#171717}
+.pl-grid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #e6e3dc;border-radius:12px;overflow:hidden}
+.pl-col{padding:2.75rem;display:flex;flex-direction:column;border-left:1px solid #e6e3dc}.pl-col:first-child{border-left:0}
+.pl-col h3{font-family:'Playfair Display',serif;font-size:2rem;margin-bottom:.5rem}
+.pl-desc{color:#666;min-height:3.2rem}
+.pl-price{margin:1.5rem 0;white-space:nowrap}.pl-price b{font-size:clamp(1.9rem,3.4vw,2.9rem);letter-spacing:-.03em}.pl-price span{color:#444}
+.pl-btn{display:block;text-align:center;padding:1rem;border:1px solid #171717;border-radius:3px;color:#171717;text-decoration:none;font-weight:600}
+.pl-btn:hover,.pl-btn:focus-visible{background:#171717;color:#fff}.pl-btn.main{background:#171717;color:#fff}.pl-btn.main:hover{background:#a98442;border-color:#a98442}
+.pl-col hr{margin:2rem 0 1.75rem;opacity:.12}.pl-col ul{list-style:none;padding:0;margin:0}.pl-col li{display:flex;gap:.75rem;margin-bottom:.85rem;color:#555}.pl-col li::before{content:"\2713";color:#a98442;font-weight:700}
+.pl-intro{color:#777;margin-bottom:1.25rem}
+@media(max-width:991px){.pl-grid{grid-template-columns:1fr}.pl-col{border-left:0;border-top:1px solid #e6e3dc;padding:2rem}.pl-col:first-child{border-top:0}}
+</style>
+<div class="container"><div class="text-center mb-5"><div style="color:#c6a15b;letter-spacing:3px;font-weight:700;font-size:12px">PRICING</div><h2 style="font-family:'Playfair Display',serif">A plan for every table</h2></div><div id="plans" class="pl-grid"></div></div></section>
+<script>
+fetch('/api/public/plans',{cache:'no-store'}).then(r=>r.json()).then(b=>{
+const title=n=>n[0]+n.slice(1).toLowerCase(),many=(n,w)=>n==null?`Unlimited ${w}s`:`Up to ${n.toLocaleString()} ${w}${n===1?'':'s'}`;
+const about={BASIC:'For small restaurants starting with digital ordering.',SILVER:'For busy restaurants and growing hotels.',GOLD:'For large hotels that need room to grow.'};
+document.getElementById('plans').innerHTML=b.data.map((p,i)=>{const prev=b.data[i-1],list=[many(p.dishes,'dish').replace('dishs','dishes').replace(/dish$/,'dish'),many(p.tables,'QR table'),many(p.staff,'kitchen account')];
+if(!prev)list.push('Digital menu with QR ordering','Live kitchen screen','Order tracking for guests','Special instructions on dishes');
+if(p.sales&&!(prev&&prev.sales))list.push('Sales totals on your dashboard');
+return `<div class="pl-col"><h3>${title(p.name)}</h3><p class="pl-desc">${about[p.name]}</p><div class="pl-price"><b>TZS ${p.price.toLocaleString()}</b> <span>/mo</span></div><a class="pl-btn ${p.name==='SILVER'?'main':''}" href="/login.html?plan=${p.name}#register">Start with ${title(p.name)}</a><hr><p class="pl-intro">${prev?`All ${title(prev.name)} features, with:`:'Everything you need to begin'}</p><ul>${list.map(x=>`<li>${x}</li>`).join('')}</ul></div>`}).join('')}).catch(()=>document.getElementById('plans').textContent='Prices are not available right now.');
+</script>
+<section class="section-padding contact-section" id="contact">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-5">
+            <div class="contact-info">
+              <div class="section-label">Get In Touch</div>
+              <h2 class="section-heading">
+                Let's modernize your dining business.
+              </h2>
+              <p class="section-description mt-3">
+                Interested in bringing Mezani to your hotel, restaurant or
+                café? Get in touch with our team to discuss your business
+                requirements and request a demonstration.
+              </p>
+
+              <div class="contact-item">
+                <i class="bi bi-envelope"></i>
+                <div>
+                  <h6>Email Us</h6>
+                  <a href="mailto:hello@mezani.example">hello@mezani.example</a>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <i class="bi bi-geo-alt"></i>
+                <div>
+                  <h6>Our Location</h6>
+                  <p>Dar es Salaam, Tanzania</p>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <i class="bi bi-globe"></i>
+                <div>
+                  <h6>Website</h6>
+                  <a href="https://mezani.example">mezani.example</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <form class="contact-form" id="contactForm">
+              <h4 class="serif mb-4">Request a demonstration</h4>
+
+              <div class="row">
+                <div class="col-md-6">
+                  <input
+                    type="text"
+                    class="form-control"
+                    name="name"
+                    placeholder="Your Name"
+                    required
+                  />
+                </div>
+                <div class="col-md-6">
+                  <input
+                    type="email"
+                    class="form-control"
+                    name="email"
+                    placeholder="Email Address"
+                    required
+                  />
+                </div>
+              </div>
+
+              <input
+                type="text"
+                class="form-control"
+                name="business"
+                placeholder="Business / Restaurant Name"
+                required
+              />
+
+              <select class="form-control" name="businessType" required>
+                <option value="" selected disabled>Business Type</option>
+                <option>Restaurant</option>
+                <option>Hotel</option>
+                <option>Café</option>
+                <option>Bar</option>
+                <option>Other</option>
+              </select>
+
+              <textarea
+                class="form-control"
+                name="message"
+                placeholder="Tell us about your business and what you need..."
+              ></textarea>
+
+              <button type="submit" class="btn btn-gold w-100">
+                Send Inquiry <i class="bi bi-arrow-right ms-2"></i>
+              </button>
+
+              <p class="small text-muted mt-3 mb-0">
+                This demo form currently opens your email application.
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-4 col-md-6">
+            <a
+              href="#home"
+              class="brand-lockup footer-brand-lockup"
+              aria-label="Mezani home"
+            >
+              <span class="brand-wordmark"
+                >Mezani</span
+              >
+              <svg
+                class="brand-symbol"
+                viewBox="0 0 64 64"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <rect
+                  x="5"
+                  y="5"
+                  width="54"
+                  height="54"
+                  rx="12"
+                  stroke="#c6a15b"
+                  stroke-width="2"
+                />
+                <path
+                  d="M15 15H26V26H15V15Z"
+                  stroke="#c6a15b"
+                  stroke-width="3"
+                />
+                <path d="M19 19H22V22H19V19Z" fill="#c6a15b" />
+                <path
+                  d="M38 15H49V26H38V15Z"
+                  stroke="#c6a15b"
+                  stroke-width="3"
+                />
+                <path d="M42 19H45V22H42V19Z" fill="#c6a15b" />
+                <path
+                  d="M15 38H26V49H15V38Z"
+                  stroke="#c6a15b"
+                  stroke-width="3"
+                />
+                <path d="M19 42H22V45H19V42Z" fill="#c6a15b" />
+                <path
+                  d="M38 39V49M43 39V49M48 39V49M43 49V54"
+                  stroke="#c6a15b"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M30 15V30C30 34 34 36 38 36"
+                  stroke="#c6a15b"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                />
+                <circle cx="32" cy="32" r="2" fill="#c6a15b" />
+              </svg>
+            </a>
+
+            <p class="footer-description">
+              Empowering hotels, cafés and restaurants with smarter digital
+              dining solutions. Simplifying service, one scan at a time.
+            </p>
+
+            <div class="footer-socials">
+              <a href="#" aria-label="Instagram"
+                ><i class="bi bi-instagram"></i
+              ></a>
+              <a href="#" aria-label="Facebook"
+                ><i class="bi bi-facebook"></i
+              ></a>
+              <a href="#" aria-label="LinkedIn"
+                ><i class="bi bi-linkedin"></i
+              ></a>
+              <a href="#" aria-label="X"><i class="bi bi-twitter-x"></i></a>
+            </div>
+          </div>
+
+          <div class="col-lg-2 col-md-6">
+            <h6 class="footer-heading">Explore</h6>
+            <ul class="footer-links">
+              <li><a href="#home">Home</a></li>
+              <li><a href="#about">About Us</a></li>
+              <li><a href="#solutions">Our Solutions</a></li>
+              <li><a href="#process">How It Works</a></li>
+              <li><a href="#contact">Contact Us</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <h6 class="footer-heading">Our Solutions</h6>
+            <ul class="footer-links">
+              <li><a href="#solutions">Digital QR Menus</a></li>
+              <li><a href="#solutions">Digital Ordering</a></li>
+              <li><a href="#solutions">Order Management</a></li>
+              <li><a href="#solutions">Customer Feedback</a></li>
+              <li><a href="#solutions">Business Insights</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <h6 class="footer-heading">Get In Touch</h6>
+
+            <div class="footer-contact-item">
+              <i class="bi bi-geo-alt"></i>
+              <span>Dar es Salaam, Tanzania</span>
+            </div>
+
+            <div class="footer-contact-item">
+              <i class="bi bi-envelope"></i>
+              <a href="mailto:hello@mezani.example" class="text-reset"
+                >hello@mezani.example</a
+              >
+            </div>
+
+            <div class="footer-contact-item">
+              <i class="bi bi-globe"></i>
+              <a href="https://mezani.example" class="text-reset"
+                >mezani.example</a
+              >
+            </div>
+
+            <a href="#contact" class="btn btn-gold mt-2">Request a Demo</a>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="row align-items-center">
+            <div class="col-md-6">
+              <p>
+                © <span id="currentYear"></span> Mezani. All rights reserved.
+              </p>
+            </div>
+            <div class="col-md-6">
+              <div class="footer-bottom-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms & Conditions</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      document.getElementById("currentYear").textContent =
+        new Date().getFullYear();
+
+      document
+        .getElementById("contactForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const data = new FormData(this);
+
+          const name = data.get("name");
+          const email = data.get("email");
+          const business = data.get("business");
+          const businessType = data.get("businessType");
+          const message =
+            data.get("message") || "No additional message provided.";
+
+          const subject = encodeURIComponent("Mezani Demo Request");
+          const body = encodeURIComponent(
+            `Name: ${name}\n` +
+              `Email: ${email}\n` +
+              `Business: ${business}\n` +
+              `Business Type: ${businessType}\n\n` +
+              `Message:\n${message}`,
+          );
+
+          window.location.href = `mailto:hello@mezani.example?subject=${subject}&body=${body}`;
+        });
+
+      document.querySelectorAll("#mobileMenu .nav-link").forEach((link) => {
+        link.addEventListener("click", () => {
+          const menu = document.getElementById("mobileMenu");
+          const instance = bootstrap.Offcanvas.getInstance(menu);
+          if (instance) instance.hide();
+        });
+      });
+    </script>
+  </body>
+</html>

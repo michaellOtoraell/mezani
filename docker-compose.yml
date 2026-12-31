@@ -1,0 +1,17 @@
+services:
+  db:
+    image: postgres:17
+    environment: {POSTGRES_DB: dine, POSTGRES_USER: dine, POSTGRES_PASSWORD: dine}
+    volumes: [pg:/var/lib/postgresql/data]
+    healthcheck: {test: [CMD, pg_isready, -U, dine], interval: 3s, retries: 20}
+  app:
+    build: .
+    ports: ["8081:8081"]
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/dine
+      DB_USER: dine
+      DB_PASSWORD: dine
+      JWT_SECRET: ${JWT_SECRET:?set a secret of 32+ characters}
+      BASE_URL: ${BASE_URL:-http://localhost:8081}
+    depends_on: {db: {condition: service_healthy}}
+volumes: {pg: {}}
